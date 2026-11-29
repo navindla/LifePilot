@@ -32,7 +32,12 @@ local.properties
 *.hprof
 .cxx/
 *.keystore
-!debug.keystore
+*.jks
+*.p12
+*.pem
+*.key
+*.apk
+*.aab
 .kotlin/
 
 # node.js
@@ -40,6 +45,10 @@ local.properties
 node_modules/
 npm-debug.log
 yarn-error.log
+*.log
+.env
+.env.*
+!.env.example
 
 # fastlane
 #
