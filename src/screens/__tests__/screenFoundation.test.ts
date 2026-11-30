@@ -1,10 +1,40 @@
-import type {MainTabParamList, RootStackParamList} from '../../navigation/types';
+import type {
+  MainTabParamList,
+  RootStackParamList,
+} from '../../navigation/types';
 
-describe('P1.5A screen foundations', () => {
-  it('preserves the five screen foundation routes in the typed navigator contracts', () => {
-    const rootRoutes: (keyof RootStackParamList)[] = ['Splash', 'BiometricLogin', 'InitialSetup'];
-    const tabRoutes: (keyof MainTabParamList)[] = ['Home', 'Transactions'];
-    expect(rootRoutes).toEqual(['Splash', 'BiometricLogin', 'InitialSetup']);
-    expect(tabRoutes).toEqual(['Home', 'Transactions']);
+describe('P1.5 screen foundations', () => {
+  it('preserves all typed screen routes and the five-tab order', () => {
+    const rootRoutes: (keyof RootStackParamList)[] = [
+      'Splash',
+      'BiometricLogin',
+      'InitialSetup',
+      'TransactionDetails',
+      'TransactionVerification',
+      'GroceryIntelligence',
+      'TransportationIntelligence',
+      'SalaryIncome',
+      'SubscriptionsBills',
+      'FinancialAnalytics',
+      'BudgetsGoals',
+      'LifePilotIntelligence',
+      'SettingsSecurity',
+    ];
+    const tabRoutes: (keyof MainTabParamList)[] = [
+      'Home',
+      'Transactions',
+      'Analytics',
+      'Intelligence',
+      'Settings',
+    ];
+
+    expect(rootRoutes).toHaveLength(13);
+    expect(tabRoutes).toEqual([
+      'Home',
+      'Transactions',
+      'Analytics',
+      'Intelligence',
+      'Settings',
+    ]);
   });
 });
