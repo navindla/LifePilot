@@ -1,0 +1,6 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import React,{createContext,useContext,useEffect,useMemo,useState} from 'react';
+import {useColorScheme} from 'react-native';
+import {darkPalette,lightPalette,type Palette,type ThemeMode} from './tokens';
+type Value={mode:ThemeMode;palette:Palette;hydrated:boolean;setMode:(mode:ThemeMode)=>void};const Context=createContext<Value|null>(null);const key='lifepilot.theme.preference';
+export function ThemeProvider({children}:{children:React.ReactNode}){const system=useColorScheme();const [mode,setMode]=useState<ThemeMode>('system');const [hydrated,setHydrated]=useState(false);useEffect(()=>{AsyncStorage.getItem(key).then(v=>{if(v==='light'||v==='dark'||v==='system')setMode(v);}).finally(()=>setHydrated(true));},[]);const resolved=mode==='system'?(system==='dark'?'dark':'light'):mode;const value=useMemo<Value>(()=>({mode,palette:resolved==='dark'?darkPalette:lightPalette,hydrated,setMode:(next)=>{setMode(next);AsyncStorage.setItem(key,next).catch(()=>undefined);}}),[mode,resolved,hydrated]);return <Context.Provider value={value}>{children}</Context.Provider>;}export function useTheme(){const value=useContext(Context);if(!value)throw new Error('Missing ThemeProvider');return value;}

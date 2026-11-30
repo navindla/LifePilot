@@ -1,0 +1,5 @@
+import {DOT_MATRIX_COLUMNS,DOT_MATRIX_ROWS,glyphs,narrowGlyphs,type Glyph} from './glyphs';
+export type Dot={x:number;y:number};export type DotMatrixGeometry={width:number;height:number;path:string;unsupported:boolean};
+export const resolveGlyph=(value:string):Glyph|undefined=>glyphs[value];
+const columns=(char:string)=>narrowGlyphs.has(char)?3:DOT_MATRIX_COLUMNS;
+export function getDotMatrixGeometry(text:string,size:number):DotMatrixGeometry{const dot=size/9,gap=dot*.7,advance=(char:string)=>(columns(char)*(dot+gap))+gap;let x=0;let path='';let unsupported=false;for(const char of text){const glyph=resolveGlyph(char);if(!glyph){unsupported=true;continue;}glyph.forEach((row,rowIndex)=>[...row].forEach((on,columnIndex)=>{if(on==='1'){const cx=x+columnIndex*(dot+gap)+dot/2,cy=rowIndex*(dot+gap)+dot/2;path+=`M${cx-dot/2},${cy}a${dot/2},${dot/2} 0 1,0 ${dot},0a${dot/2},${dot/2} 0 1,0 -${dot},0`;}}));x+=advance(char);}return {width:Math.max(0,x-gap),height:DOT_MATRIX_ROWS*(dot+gap)-gap,path,unsupported};}

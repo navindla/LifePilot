@@ -1,0 +1,3 @@
+import React from 'react';import {Pressable,type PressableProps,type ViewStyle} from 'react-native';import Animated,{useAnimatedStyle} from 'react-native-reanimated';import {useAnimatedPressable} from '../../hooks/components/useAnimatedPressable';
+type Props=Omit<PressableProps,'style'>&{style?:ViewStyle};
+export function AnimatedPressable({disabled=false,style,...props}:Props){const controller=useAnimatedPressable(disabled);const animatedStyle=useAnimatedStyle(()=>({transform:[{scale:controller.scale.value}]}));return <Animated.View style={animatedStyle}><Pressable {...props} disabled={disabled} accessibilityState={{disabled}} onPressIn={controller.onPressIn} onPressOut={controller.onPressOut} style={style}/></Animated.View>}

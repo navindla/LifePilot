@@ -1,0 +1,3 @@
+import {merchantById,merchants} from '../constants/merchants';import type {Merchant,MerchantCategory} from '../types/merchant';
+export const normalizeMerchant=(value:string)=>value.trim().toLowerCase().replace(/[._-]+/g,' ').replace(/\s+/g,' ');
+export function resolveMerchant(input:{merchantId?:string;name?:string;category?:MerchantCategory}):Merchant|undefined{if(input.merchantId)return merchantById.get(input.merchantId);const normalized=input.name&&normalizeMerchant(input.name);if(normalized)return merchants.find(item=>normalizeMerchant(item.displayName)===normalized||item.aliases.some(alias=>normalizeMerchant(alias)===normalized));return undefined;}
